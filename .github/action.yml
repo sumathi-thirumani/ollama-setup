@@ -40,10 +40,13 @@ runs:
         mkdir -p "$OLLAMA_MODELS_DIR"
 
         docker run --detach --name "$OLLAMA_CONTAINER" \
+          --user "$(id -u):$(id -g)" \
           --publish "127.0.0.1:${OLLAMA_PORT}:11434" \
+          --env HOME=/tmp \
+          --env OLLAMA_MODELS=/models \
           --env OLLAMA_NO_CLOUD=1 \
           --env OLLAMA_KEEP_ALIVE=-1 \
-          --volume "${OLLAMA_MODELS_DIR}:/root/.ollama/models" \
+          --volume "${OLLAMA_MODELS_DIR}:/models" \
           "$OLLAMA_IMAGE"
 
         if ! curl --fail --silent --show-error \
